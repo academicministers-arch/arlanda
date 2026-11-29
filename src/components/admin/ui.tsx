@@ -41,7 +41,7 @@ export function ConfirmAction({ action, fields, label, title, description, confi
       <AlertDialog.Trigger asChild><button type="button" className={className}>{label}</button></AlertDialog.Trigger>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="fixed inset-0 z-[60] bg-ink/50" />
-        <AlertDialog.Content className="fixed left-1/2 top-1/2 z-[61] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-2xl">
+        <AlertDialog.Content className="fixed left-1/2 top-1/2 z-[61] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 admin-dark admin-dialog rounded-2xl p-6 shadow-2xl">
           <AlertDialog.Title className="font-display text-lg font-semibold">{title}</AlertDialog.Title>
           <AlertDialog.Description asChild><div className="mt-2 text-sm text-ink-soft">{description}</div></AlertDialog.Description>
           {state?.error && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">{state.error}</p>}
@@ -67,7 +67,7 @@ export function ConfirmLocal({ onConfirm, label, title, description, confirmLabe
       <AlertDialog.Trigger asChild><button type="button" className={className} aria-label={ariaLabel}>{label}</button></AlertDialog.Trigger>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="fixed inset-0 z-[60] bg-ink/50" />
-        <AlertDialog.Content className="fixed left-1/2 top-1/2 z-[61] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-2xl">
+        <AlertDialog.Content className="fixed left-1/2 top-1/2 z-[61] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 admin-dark admin-dialog rounded-2xl p-6 shadow-2xl">
           <AlertDialog.Title className="font-display text-lg font-semibold">{title}</AlertDialog.Title>
           <AlertDialog.Description asChild><div className="mt-2 text-sm text-ink-soft">{description}</div></AlertDialog.Description>
           <div className="mt-6 flex justify-end gap-2">
