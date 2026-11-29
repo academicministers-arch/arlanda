@@ -18,7 +18,7 @@ const right = [
 function Brand({ className = "" }: { className?: string }) {
   return <span className={`flex flex-col items-center text-center ${className}`}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/logo.png" alt="" className="h-11 w-auto object-contain sm:h-14" />
+    <img src="/logo.png" alt="Arlanda Tours and Travel emblem" width={213} height={268} loading="eager" className="h-11 w-auto object-contain sm:h-14" />
     <span className="mt-1 font-display text-xl font-semibold leading-none tracking-[.06em] text-forest-800 sm:text-2xl">ARLANDA</span>
     <span className="mt-1.5 flex items-center gap-1.5 text-[8px] font-semibold uppercase tracking-[.2em] text-clay-700 sm:text-[9px]"><span className="h-px w-3 bg-clay-500" />Tours &amp; Travel<span className="h-px w-3 bg-clay-500" /></span>
   </span>;
