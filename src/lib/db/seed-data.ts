@@ -98,4 +98,21 @@ export const STARTER_FORMS = { accommodation: GUEST_FORM, restaurant: GUEST_FORM
   ] satisfies QDef[],
 };
 
+export const STARTER_FORMS = { accommodation: GUEST_FORM, restaurant: GUEST_FORM };    // SECTION 7
+    sec(short("g_em_name", "Full Name"), "Section 7: Emergency contact"),
+    short("g_em_relationship", "Relationship"),
+    short("g_em_phone", "Telephone Number"),
+    short("g_em_country", "Country"),
+    // SECTION 8
+    sec(many("g_occasion", "Are you celebrating anything during your safari?", ["Birthday", "Honeymoon", "Anniversary", "Graduation", "Family reunion", "Other", "No special occasion"]), "Section 8: Special occasions & personal touches"),
+    short("g_occasion_other", "Other occasion (please specify)"),
+    date("g_occasion_date", "Date of Celebration (if applicable)"),
+    one("g_surprise", "Would you like us to arrange a special surprise?", ["Yes", "No", "Please contact me to discuss"]),
+    long("g_extra", "Is there anything else you would like us to know to make your safari extra special?"),
+    // SECTION 9
+    sec(one("g_photo", "Would you be comfortable with Arlanda Tours and Travel taking photographs or videos of you during the safari for our company memories or promotional use?", ["Yes, for company promotional use", "Yes, for personal safari memories only", "No, thank you"]), "Section 9: Photo & communication preferences"),
+    many("g_comm", "Preferred Communication Method", ["WhatsApp", "Email", "Telephone"]),
+  ] satisfies QDef[],
+};
+
 export const STARTER_FORMS = { accommodation: GUEST_FORM, restaurant: GUEST_FORM };
