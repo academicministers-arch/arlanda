@@ -101,6 +101,42 @@ export default async function Overview({ searchParams }: { searchParams: SP }) {
     </div>
   );
 }          <Inbox className="h-10 w-10 text-sand-300" aria-hidden />
+          <h2 className="mt-3 text-lg">No personal information to show yet</h2>
+          <p className="mt-1 max-w-md text-sm text-ink-soft">{qs ? "Nothing matches these filters. Try widening the date range." : "When guests send their personal information through the website, their responses will appear here."}</p>
+        </div>
+      ) : low && (
+        <p className="flex items-start gap-2 rounded-xl bg-sand-100 px-4 py-3 text-sm text-ink-soft"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-clay-600" aria-hidden />Only {a.total} response{a.total === 1 ? "" : "s"} match these filters. Percentages and averages from so few responses can be misleading, so treat them as early indications.</p>
+      )}
+
+      <section aria-label="Key figures" className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-3">
+        <Stat label="Total submissions" value={a.total} sub="in selected range" icon={MessageSquare} />
+        <Stat label="Last 7 days" value={week} sub="new submissions" icon={TrendingUp} tone="neutral" />
+        <Stat label="Unreviewed" value={a.unreviewed} sub="all time · needs a look" icon={Clock} tone={a.unreviewed ? "clay" : "neutral"} href="/admin/feedback?status=unreviewed" />
+      </section>
+
+      <div className="grid gap-4">
+        <Panel title="Submission volume" subtitle={`Responses per ${a.grain}`} action={<GrainTabs grain={a.grain} base={base} />}><VolumeBar data={a.series} /></Panel>
+      </div>
+
+      <section className="card" aria-label="Recent submissions">
+        <div className="flex items-center justify-between border-b border-sand-200 px-5 py-3"><h2 className="font-sans text-sm font-semibold">Recent submissions</h2><Link href="/admin/feedback" className="text-xs font-medium text-forest-700 hover:underline">View all</Link></div>
+        {a.recent.length === 0 ? <p className="p-6 text-sm text-ink-mute">No submissions yet.</p> : (
+          <ul className="divide-y divide-sand-200">
+            {a.recent.map((r) => (
+              <li key={r.id}><Link href={`/admin/feedback/${r.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 text-sm hover:bg-sand-50">
+                <span className="font-mono text-xs text-ink-mute">{r.ref}</span>
+                <span className="font-medium">{r.name ?? "Anonymous"}</span>
+                                                {r.reviewed === "unreviewed" && <span className="rounded-full bg-clay-50 px-2 py-0.5 text-xs font-medium text-clay-800">Unreviewed</span>}
+                {r.resolution === "open" && <span className="rounded-full bg-sand-100 px-2 py-0.5 text-xs font-medium text-ink-soft">Follow-up open</span>}
+                <span className="ml-auto text-xs text-ink-mute">{fmtDate(r.created)}</span>
+              </Link></li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}          <Inbox className="h-10 w-10 text-sand-300" aria-hidden />
           <h2 className="mt-3 text-lg">No feedback to show yet</h2>
           <p className="mt-1 max-w-md text-sm text-ink-soft">{qs ? "Nothing matches these filters. Try widening the date range." : "When guests send feedback through the website, their responses will appear here."}</p>
         </div>
