@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useForm, Controller, type Resolver, type FieldValues } from "react-hook-form";
-import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Loader2, Star } from "lucide-react";
 import { validateAnswers } from "@/lib/forms/logic";
 import { validateContact } from "@/lib/forms/contact";
 import { DEFAULT_STAR_LABELS, type QDef } from "@/lib/forms/types";
@@ -78,8 +77,8 @@ export function FeedbackForm({ kind, versionId, questions, preview = false }: { 
   if (done !== null) {
     return (
       <div className="card p-8 text-center sm:p-10" role="status">
-        <CheckCircle2 className="mx-auto h-14 w-14 text-forest-600" aria-hidden />
-        <h2 className="mt-4 text-2xl">Thank you for your feedback!</h2>
+        <span aria-hidden className="mx-auto block h-px w-12 bg-clay-400" />
+        <h2 className="mt-5 text-2xl">Thank you for your feedback!</h2>
         <p className="mx-auto mt-3 max-w-md text-ink-soft">Your feedback has been sent to the Arlanda Tours and Travel team. Your comfort, safety and happiness are important to us, and we hope to welcome you back soon.</p>
         {done && done !== "ARL-000000" && <p className="mt-5 text-sm text-ink-mute">Your reference: <span className="font-mono font-semibold text-ink">{done}</span></p>}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -129,14 +128,14 @@ export function FeedbackForm({ kind, versionId, questions, preview = false }: { 
         )}
       </div>
 
-      {serverError && <p className="mt-4 flex items-start gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800" role="alert"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{serverError}</p>}
+      {serverError && <p className="mt-4 flex items-start gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{serverError}</p>}
 
       <div className="mt-6 flex items-center justify-between gap-3">
-        <button type="button" onClick={() => go(step - 1)} disabled={step === 0 || busy} className="btn-outline"><ArrowLeft className="h-4 w-4" /> Back</button>
+        <button type="button" onClick={() => go(step - 1)} disabled={step === 0 || busy} className="btn-outline">Back</button>
         {last ? (
-          <button type="submit" disabled={busy || preview} className="btn-primary">{busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : "Send feedback"}</button>
+          <button type="submit" disabled={busy || preview} className="btn-primary">{busy ? "Sending…" : "Send feedback"}</button>
         ) : (
-          <button type="submit" className="btn-primary">Next <ArrowRight className="h-4 w-4" /></button>
+          <button type="submit" className="btn-primary">Next</button>
         )}
       </div>
     </form>
@@ -153,10 +152,10 @@ function QuestionInput({ q, value, onChange, onBlur }: { q: QDef; value: unknown
           <div role="radiogroup" aria-label={q.label} className="flex gap-1" onBlur={onBlur}>
             {[1, 2, 3, 4, 5].map((i) => (
               <button key={i} type="button" role="radio" aria-checked={n === i} aria-label={`${i} of 5, ${labels[i - 1]}`} onClick={() => onChange(n === i && !q.required ? undefined : i)}
-                className="rounded-lg p-1.5 transition hover:scale-110"><Star className={cn("h-9 w-9", i <= n ? "fill-clay-400 text-clay-500" : "text-sand-300")} /></button>
+                className={cn("h-11 w-11 rounded-md border text-base font-semibold transition", i <= n ? "border-clay-500 bg-clay-400 text-forest-900" : "border-sand-300 bg-white text-ink-soft hover:border-clay-400")}>{i}</button>
             ))}
           </div>
-          <p className="mt-1 h-5 text-sm text-ink-mute" aria-live="polite">{n ? labels[n - 1] : "Tap a star to rate"}</p>
+          <p className="mt-1 h-5 text-sm text-ink-mute" aria-live="polite">{n ? labels[n - 1] : "Select a rating from 1 to 5"}</p>
         </div>
       );
     }
@@ -188,7 +187,7 @@ function QuestionInput({ q, value, onChange, onBlur }: { q: QDef; value: unknown
         <div role="group" aria-label={q.label} className="grid gap-2" onBlur={onBlur}>
           {(q.config.options ?? []).map((o) => {
             const on = cur.includes(o.value);
-            return <button key={o.value} type="button" role="checkbox" aria-checked={on} onClick={() => onChange(on ? cur.filter((x) => x !== o.value) : [...cur, o.value])} className={cn("flex min-h-11 items-center gap-3 rounded-xl border px-4 py-2.5 text-left text-sm transition", on ? "border-forest-700 bg-forest-50 font-medium text-forest-900" : "border-sand-300 bg-white hover:bg-sand-50")}><span className={cn("flex h-4 w-4 shrink-0 items-center justify-center rounded border-2 text-[10px] text-white", on ? "border-forest-700 bg-forest-700" : "border-sand-300")}>{on && "✓"}</span>{o.label}</button>;
+            return <button key={o.value} type="button" role="checkbox" aria-checked={on} onClick={() => onChange(on ? cur.filter((x) => x !== o.value) : [...cur, o.value])} className={cn("flex min-h-11 items-center gap-3 rounded-xl border px-4 py-2.5 text-left text-sm transition", on ? "border-forest-700 bg-forest-50 font-medium text-forest-900" : "border-sand-300 bg-white hover:bg-sand-50")}><span className={cn("flex h-4 w-4 shrink-0 items-center justify-center rounded border-2 text-[10px] text-white", on ? "border-forest-700 bg-forest-700" : "border-sand-300")}></span>{o.label}</button>;
           })}
         </div>
       );

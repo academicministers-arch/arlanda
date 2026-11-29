@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
 
 const left = [
   { href: "/", label: "Home" },
@@ -36,7 +35,7 @@ export function Navbar() {
         <ul className="hidden flex-1 items-center justify-end lg:flex">{left.map(item)}</ul>
         <div aria-hidden className="hidden w-52 shrink-0 lg:block" />
         <ul className="hidden flex-1 items-center justify-start lg:flex">{right.map(item)}</ul>
-        <button className="ml-auto rounded-lg p-2 text-forest-800 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <button className="nav-link ml-auto px-3 py-2 text-forest-800 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
       </div>
       <Link href="/" aria-label="Arlanda Tours and Travel home" className="absolute left-1/2 top-0 z-10 -translate-x-1/2 rounded-b-md bg-white px-6 pb-3 pt-2 shadow-soft sm:px-8"><Brand /></Link>
     </nav>
