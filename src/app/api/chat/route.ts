@@ -83,3 +83,12 @@ export async function POST(req: Request) {
 
   return NextResponse.json({ reply, fallback });
 }
+  try {
+    const [row] = await db.select().from(supportConversations).where(eq(supportConversations.sessionId, sessionId)).limit(1);
+    const stored = [...safeJson<Stored[]>(row?.messages, []), { role: "user" as const, content: last.content }, { role: "assistant" as const, content: reply }].slice(-60);
+    if (row) await db.update(supportConversations).set({ messages: JSON.stringify(stored), messageCount: stored.length, usedFallback: row.usedFallback || fallback, updatedAt: new Date() }).where(eq(supportConversations.id, row.id));
+    else await db.insert(supportConversations).values({ id: uid(), sessionId, messages: JSON.stringify(stored), messageCount: stored.length, usedFallback: fallback });
+  } catch (e) { console.error("[chat] could not store conversation", (e as Error).message); }
+
+  return NextResponse.json({ reply, fallback });
+}
