@@ -1,44 +1,62 @@
 "use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const left = [
-  { href: "/", label: "Home" },
-  { href: "/#how", label: "How it works" },
-  { href: "/#moments", label: "Gallery" },
-];
-const right = [
-  { href: "/feedback", label: "Feedback" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy" },
-];
+export type HeroSlide = { src: string; alt: string; w: number; h: number; caption: string; position?: string };
 
-/** Centered emblem on a white tab that hangs over the hero, with the links split on either side. */
-function Brand({ className = "" }: { className?: string }) {
-  return <span className={`flex flex-col items-center text-center ${className}`}>
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/logo.png" alt="Arlanda Tours and Travel emblem" width={213} height={268} loading="eager" className="h-11 w-auto object-contain sm:h-14" />
-    <span className="mt-1 font-display text-xl font-semibold leading-none tracking-[.06em] text-forest-800 sm:text-2xl">ARLANDA</span>
-    <span className="mt-1.5 flex items-center gap-1.5 text-[8px] font-semibold uppercase tracking-[.2em] text-clay-700 sm:text-[9px]"><span className="h-px w-3 bg-clay-500" />Tours &amp; Travel<span className="h-px w-3 bg-clay-500" /></span>
-  </span>;
-}
+const INTERVAL = 6500;
 
-export function Navbar() {
-  const [open, setOpen] = useState(false); const pathname = usePathname();
-  const active = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
-  const cls = (href: string) => `nav-link flex h-16 items-center justify-center px-4 transition hover:text-clay-600 xl:px-7 ${active(href) ? "text-clay-700" : "text-forest-800"}`;
-  const item = (l: { href: string; label: string }) => <li key={l.href} className="border-l border-sand-200 first:border-l-0"><Link href={l.href} aria-current={active(l.href) ? "page" : undefined} className={cls(l.href)}>{l.label}</Link></li>;
-  return <header className="sticky top-0 z-40">
-    <nav aria-label="Main" className="relative h-16 border-b border-sand-200 bg-white">
-      <div className="mx-auto flex h-full max-w-7xl items-center px-2 sm:px-4">
-        <ul className="hidden flex-1 items-center justify-end lg:flex">{left.map(item)}</ul>
-        <div aria-hidden className="hidden w-52 shrink-0 lg:block" />
-        <ul className="hidden flex-1 items-center justify-start lg:flex">{right.map(item)}</ul>
-        <button className="nav-link ml-auto px-3 py-2 text-forest-800 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+/**
+ * Full-bleed hero that cross-fades through photographs. Text passed as children stays on top.
+ * Autoplay pauses on hover/focus, can be paused with the button, and is off for people who
+ * prefer reduced motion.
+ */
+export function HeroSlideshow({ slides, children }: { slides: HeroSlide[]; children: React.ReactNode }) {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hold, setHold] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const running = !paused && !hold && !reduced && slides.length > 1;
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => setI((n) => (n + 1) % slides.length), INTERVAL);
+    return () => clearInterval(t);
+  }, [running, slides.length]);
+
+  return (
+    <section aria-label="Welcome" aria-roledescription="carousel" className="relative isolate flex min-h-[30rem] items-center justify-center overflow-hidden bg-forest-900 sm:min-h-[36rem]"
+      onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+      {slides.map((s, n) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={s.src} src={s.src} alt={n === i ? s.alt : ""} aria-hidden={n !== i} width={s.w} height={s.h}
+          loading={n < 2 ? "eager" : "lazy"} decoding="async"
+          style={{ objectPosition: s.position ?? "50% 55%", transitionProperty: "opacity, transform", transitionDuration: "1400ms, 9000ms" }}
+          className={`absolute inset-0 -z-20 h-full w-full object-cover ease-out ${n === i ? "scale-105 opacity-100" : "scale-100 opacity-0"}`} />
+      ))}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-forest-900/55 via-forest-900/25 to-forest-900/70" />
+
+      {children}
+
+      <div className="absolute inset-x-0 bottom-4 flex items-center justify-between gap-4 px-4 sm:bottom-5 sm:px-8">
+        <p className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-[.2em] text-white/85" aria-live={running ? "off" : "polite"}>{slides[i].caption}</p>
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="flex items-center gap-1.5" role="group" aria-label="Choose photo">
+            {slides.map((s, n) => (
+              <button key={s.src} type="button" onClick={() => setI(n)} aria-label={`Show photo ${n + 1} of ${slides.length}: ${s.caption}`} aria-current={n === i}
+                className="flex h-6 items-center"><span className={`block h-1 rounded-full transition-all ${n === i ? "w-8 bg-clay-300" : "w-4 bg-white/50 hover:bg-white/80"}`} /></button>
+            ))}
+          </div>
+          {slides.length > 1 && !reduced && <button type="button" onClick={() => setPaused((p) => !p)} className="text-[11px] font-semibold uppercase tracking-[.16em] text-white/85 hover:text-white">{paused ? "Play" : "Pause"}</button>}
+        </div>
       </div>
-      <Link href="/" aria-label="Arlanda Tours and Travel home" className="absolute left-1/2 top-0 z-10 -translate-x-1/2 rounded-b-md bg-white px-6 pb-3 pt-2 shadow-soft sm:px-8"><Brand /></Link>
-    </nav>
-    {open && <div id="mobile-menu" className="absolute inset-x-0 top-16 border-b border-sand-200 bg-white px-4 pb-4 pt-12 shadow-soft lg:hidden"><ul className="flex flex-col divide-y divide-sand-200">{[...left, ...right].map(l => <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} className="nav-link block px-2 py-3.5 text-forest-800">{l.label}</Link></li>)}</ul><Link href="/feedback" onClick={() => setOpen(false)} className="btn mt-3 w-full bg-clay-400 text-forest-900 hover:bg-clay-300">Send feedback</Link></div>}
-  </header>;
+    </section>
+  );
 }
