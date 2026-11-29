@@ -1,12 +1,12 @@
-# Arlanda Tours and Travel: Safari Guest Feedback website
+# Arlanda Tours and Travel: Safari Guest Personal Information website
 
-A single-purpose website: after their trip, guests fill in the **Safari Guest Feedback Form**
-(built from `ARLANDA_TOURS_AND_TRAVEL_LTD_INFO_FORM.docx`) and send their feedback to the Arlanda admin team. Responses are stored
+A single-purpose website: after their trip, guests fill in the **Safari Guest Personal Information Form**
+(built from `ARLANDA_TOURS_AND_TRAVEL_LTD_INFO_FORM.docx`) and send their personal information to the Arlanda admin team. Responses are stored
 in a database and reviewed in a private admin area.
 
 ## Public pages
-- `/` home page: how it works and a photo gallery
-- `/feedback` the guest feedback form (10 steps, one per section of the supplied Word form; `/guest-form` redirects here)
+- `/` home page: sunset hero, how it works and photos (listed in `src/lib/media.ts`)
+- `/personal-information` the guest personal information form (10 steps, one per section of the supplied Word form; `/feedback` and `/guest-form` redirect here)
 - `/contact`, `/privacy`
 
 ## The form
