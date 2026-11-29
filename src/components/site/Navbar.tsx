@@ -6,10 +6,9 @@ import { useState } from "react";
 const left = [
   { href: "/", label: "Home" },
   { href: "/#how", label: "How it works" },
-  { href: "/#moments", label: "Gallery" },
 ];
 const right = [
-  { href: "/feedback", label: "Feedback" },
+  { href: "/personal-information", label: "Personal Information" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
 ];
@@ -39,6 +38,6 @@ export function Navbar() {
       </div>
       <Link href="/" aria-label="Arlanda Tours and Travel home" className="absolute left-1/2 top-0 z-10 -translate-x-1/2 rounded-b-md bg-white px-6 pb-3 pt-2 shadow-soft sm:px-8"><Brand /></Link>
     </nav>
-    {open && <div id="mobile-menu" className="absolute inset-x-0 top-16 border-b border-sand-200 bg-white px-4 pb-4 pt-12 shadow-soft lg:hidden"><ul className="flex flex-col divide-y divide-sand-200">{[...left, ...right].map(l => <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} className="nav-link block px-2 py-3.5 text-forest-800">{l.label}</Link></li>)}</ul><Link href="/feedback" onClick={() => setOpen(false)} className="btn mt-3 w-full bg-clay-400 text-forest-900 hover:bg-clay-300">Send feedback</Link></div>}
+    {open && <div id="mobile-menu" className="absolute inset-x-0 top-16 border-b border-sand-200 bg-white px-4 pb-4 pt-12 shadow-soft lg:hidden"><ul className="flex flex-col divide-y divide-sand-200">{[...left, ...right].map(l => <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} className="nav-link block px-2 py-3.5 text-forest-800">{l.label}</Link></li>)}</ul><Link href="/personal-information" onClick={() => setOpen(false)} className="btn mt-3 w-full bg-clay-400 text-forest-900 hover:bg-clay-300">Share personal information</Link></div>}
   </header>;
 }
