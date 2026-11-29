@@ -1,2 +1,2 @@
 import { redirect } from "next/navigation";
-export default function GuestForm() { redirect("/feedback"); }
+export default function GuestForm() { redirect("/personal-information"); }
