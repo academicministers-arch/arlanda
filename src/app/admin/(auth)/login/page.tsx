@@ -14,7 +14,7 @@ export default async function LoginPage() {
   return (
     <>
       <h1 className="text-2xl">Admin sign in</h1>
-      <p className="mt-1 text-sm text-ink-soft">Sign in to manage feedback, forms and website content.</p>
+      <p className="mt-1 text-sm text-ink-soft">Sign in to manage personal information, forms and website content.</p>
       <LoginForm />
     </>
   );
