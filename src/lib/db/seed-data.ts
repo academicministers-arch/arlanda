@@ -21,7 +21,7 @@ const sec = (q: QDef, section: string): QDef => ({ ...q, config: { ...q.config, 
  */
 export const GUEST_FORM = {
   title: "Safari Guest Personal Information Form",
-  intro: "Thank you for travelling with Arlanda Tours and Travel. Kindly complete the form below to share your personal information with our team. The information you provide will be used to personalise your safari experience, look after our guests and improve our service.",
+  intro: "Thank you for choosing Arlanda Tours and Travel for your safari experience in Uganda. To help us prepare a comfortable, safe and memorable safari tailored to your interests and preferences, kindly complete the following form. The information provided will be used to assist with safari planning, guest comfort, special arrangements and customer care.",
   questions: [
     // SECTION 1
     sec(short("g_full_name", "Full Name", { required: true }), "Section 1: Personal information"),
@@ -65,6 +65,23 @@ export const GUEST_FORM = {
     short("g_assist_other", "Other assistance (please specify)"),
     long("g_avoid", "Are there any activities you would prefer to avoid?"),
     // SECTION 7
+    sec(short("g_em_name", "Full Name"), "Section 7: Emergency contact"),
+    short("g_em_relationship", "Relationship"),
+    short("g_em_phone", "Telephone Number"),
+    short("g_em_country", "Country"),
+    // SECTION 8
+    sec(many("g_occasion", "Are you celebrating anything during your safari?", ["Birthday", "Honeymoon", "Anniversary", "Graduation", "Family reunion", "Other", "No special occasion"]), "Section 8: Special occasions & personal touches"),
+    short("g_occasion_other", "Other occasion (please specify)"),
+    date("g_occasion_date", "Date of Celebration (if applicable)"),
+    one("g_surprise", "Would you like us to arrange a special surprise?", ["Yes", "No", "Please contact me to discuss"]),
+    long("g_extra", "Is there anything else you would like us to know to make your safari extra special?"),
+    // SECTION 9
+    sec(one("g_photo", "Would you be comfortable with Arlanda Tours and Travel taking photographs or videos of you during the safari for our company memories or promotional use?", ["Yes, for company promotional use", "Yes, for personal safari memories only", "No, thank you"]), "Section 9: Photo & communication preferences"),
+    many("g_comm", "Preferred Communication Method", ["WhatsApp", "Email", "Telephone"]),
+  ] satisfies QDef[],
+};
+
+export const STARTER_FORMS = { accommodation: GUEST_FORM, restaurant: GUEST_FORM };    // SECTION 7
     sec(short("g_em_name", "Full Name"), "Section 7: Emergency contact"),
     short("g_em_relationship", "Relationship"),
     short("g_em_phone", "Telephone Number"),
