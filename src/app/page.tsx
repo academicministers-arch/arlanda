@@ -52,6 +52,4 @@ export default function Home() {
       <Link href="/personal-information" className="btn bg-clay-400 text-forest-900 hover:bg-clay-300 shrink-0">Share your personal information</Link>
     </div></section>
   </SiteShell>;
-}    </div></section>
-  </SiteShell>;
 }
