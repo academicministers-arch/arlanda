@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
-  { href: "/admin/feedback", label: "Feedback", icon: MessageSquare, badge: true },
+  { href: "/admin/feedback", label: "Personal Information", icon: MessageSquare, badge: true },
   { href: "/admin/summaries", label: "AI summaries", icon: BarChart3 },
   { href: "/admin/forms", label: "Form builder", icon: FileText },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
@@ -65,6 +65,41 @@ export function AdminShell({ user, unreviewed, logout, children }: { user: { nam
         <aside className="sticky top-5 hidden h-[calc(100dvh-2.5rem)] flex-col rounded-l-[1.75rem] border-r border-white/5 bg-black/20 lg:flex">
           <div className="p-5"><AdminBrand /></div>
           <p className="px-5 pb-2 text-[11px] font-semibold uppercase tracking-[.22em] text-ink-mute">Menu</p>
+          {nav}
+        </aside>
+        <div className="min-w-0">
+          <div className="hidden items-center justify-between gap-4 px-8 pt-6 lg:flex">
+            <p className="text-[11px] font-semibold uppercase tracking-[.22em] text-ink-mute">Guest personal information dashboard</p>
+            <div className="flex items-center gap-3">
+              <a href="/" target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm"><ExternalLink className="h-3.5 w-3.5" /> View website</a>
+              {who}
+              <form action={logout}><button className="btn-outline btn-sm"><LogOut className="h-3.5 w-3.5" /> Sign out</button></form>
+            </div>
+          </div>
+          <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/5 bg-[#241a15]/95 px-4 py-2 backdrop-blur lg:hidden">
+            <AdminBrand />
+            <button onClick={() => setOpen(true)} className="rounded-lg p-2" aria-label="Open menu" aria-expanded={open}><Menu /></button>
+          </header>
+          {open && (
+            <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Admin menu">
+              <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
+              <div className="absolute inset-y-0 left-0 flex w-72 flex-col bg-[#241a15] shadow-2xl">
+                <div className="flex items-center justify-between p-4"><AdminBrand /><button onClick={() => setOpen(false)} className="rounded-lg p-2" aria-label="Close menu"><X /></button></div>
+                {nav}
+                <div className="space-y-2 border-t border-white/5 p-4">
+                  {who}
+                  <a href="/" target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm w-full"><ExternalLink className="h-3.5 w-3.5" /> View website</a>
+                  <form action={logout}><button className="btn-outline btn-sm w-full"><LogOut className="h-3.5 w-3.5" /> Sign out</button></form>
+                </div>
+              </div>
+            </div>
+          )}
+          <main id="main" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-6">{children}</main>
+        </div>
+      </div>
+    </div>
+  );
+}          <p className="px-5 pb-2 text-[11px] font-semibold uppercase tracking-[.22em] text-ink-mute">Menu</p>
           {nav}
         </aside>
         <div className="min-w-0">
