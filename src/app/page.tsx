@@ -1,9 +1,19 @@
 import Link from "next/link";
 import { SiteShell } from "@/components/site/SiteShell";
+import { HeroSlideshow, type HeroSlide } from "@/components/site/HeroSlideshow";
 import { IMG, MOMENTS } from "@/lib/media";
 
 /* eslint-disable @next/next/no-img-element */
 const Img = ({ i, className = "" }: { i: { src: string; alt: string; w: number; h: number }; className?: string }) => <img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async" className={`bg-forest-800 object-cover ${className}`} />;
+
+const HERO_SLIDES: HeroSlide[] = [
+  { ...IMG.waterhole, caption: "Savanna waterholes", position: "50% 60%" },
+  { ...IMG.sunrise, caption: "Golden sunrises", position: "50% 55%" },
+  { ...IMG.lions, caption: "Game drives", position: "50% 55%" },
+  { ...IMG.kilimanjaro, caption: "Mountain views", position: "50% 35%" },
+  { ...IMG.gorillas, caption: "Gorilla trekking", position: "50% 40%" },
+  { ...IMG.giraffe, caption: "Wide open plains", position: "50% 35%" },
+];
 
 const STEPS = [
   { title: "Fill in the form", text: "Answer the questions about you, your safari and your stay. Skip anything that does not apply." },
@@ -13,15 +23,13 @@ const STEPS = [
 
 export default function Home() {
   return <SiteShell>
-    <section aria-label="Welcome" className="relative isolate flex min-h-[30rem] items-center justify-center overflow-hidden bg-forest-900 sm:min-h-[36rem]">
-      <img src={IMG.waterhole.src} alt={IMG.waterhole.alt} width={IMG.waterhole.w} height={IMG.waterhole.h} loading="eager" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_60%]" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-forest-900/55 via-forest-900/25 to-forest-900/70" />
-      <div className="mx-auto max-w-4xl px-4 pb-8 pt-28 text-center text-white sm:px-6">
+    <HeroSlideshow slides={HERO_SLIDES}>
+      <div className="mx-auto max-w-4xl px-4 pb-14 pt-28 text-center text-white sm:px-6">
         <p className="font-display text-2xl italic text-clay-200 sm:text-3xl">Thank you for travelling with us</p>
         <h1 className="mt-3 text-3xl font-semibold uppercase leading-tight tracking-normal drop-shadow-[0_2px_12px_rgba(0,0,0,.45)] sm:text-5xl">How was your safari in the heart of East Africa?</h1>
         <Link href="/feedback" className="mt-8 inline-flex min-h-11 items-center justify-center bg-white px-8 py-3 text-[11px] font-semibold uppercase tracking-[.2em] text-forest-800 shadow-soft transition hover:bg-clay-100">Share your feedback</Link>
       </div>
-    </section>
+    </HeroSlideshow>
 
     <section aria-label="Quick links" className="bg-forest-700 text-white">
       <div className="mx-auto max-w-5xl px-4 py-8 text-center sm:px-6">
