@@ -15,22 +15,22 @@ export function PhotoGrid() {
       <ul className="grid gap-3 sm:gap-4 md:grid-cols-5">
         {first && (
           <li className={`${frame} md:col-span-3`}>
-            <img src={first.img.src} alt={first.img.alt} loading="lazy" decoding="async" className="aspect-[3/2] h-full w-full object-cover object-[50%_45%] transition duration-500 group-hover:scale-105" />
+            <img src={first.img.src} alt={first.img.alt} loading="lazy" decoding="async" style={{ objectPosition: first.position ?? "50% 50%" }} className="aspect-[3/2] h-full w-full object-cover transition duration-500 group-hover:scale-105" />
             <span className={cap}>{first.title}</span>
           </li>
         )}
         {second && (
           <li className={`${frame} md:col-span-2`}>
-            <img src={second.img.src} alt={second.img.alt} width={second.img.w} height={second.img.h} loading="lazy" decoding="async" className="aspect-[4/5] h-full w-full object-cover object-[50%_30%] transition duration-500 group-hover:scale-105 md:aspect-auto" />
+            <img src={second.img.src} alt={second.img.alt} width={second.img.w} height={second.img.h} loading="lazy" decoding="async" style={{ objectPosition: second.position ?? "50% 30%" }} className="aspect-[4/5] h-full w-full object-cover transition duration-500 group-hover:scale-105 md:aspect-auto" />
             <span className={cap}>{second.title}</span>
           </li>
         )}
       </ul>
       {rest.length > 0 && (
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+        <ul className="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {rest.map((m) => (
             <li key={m.title} className={frame}>
-              <img src={m.img.src} alt={m.img.alt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105" />
+              <img src={m.img.src} alt={m.img.alt} loading="lazy" decoding="async" style={{ objectPosition: m.position ?? "50% 50%" }} className="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-105" />
               <span className={cap}>{m.title}</span>
             </li>
           ))}
