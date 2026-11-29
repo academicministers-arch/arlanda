@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "./Logo";
 import { CONTACT, WHATSAPP_GREETING } from "@/lib/contact";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -57,9 +56,9 @@ export function SupportWidget() {
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} aria-label="Open customer support chat"
-        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-soft ring-1 ring-sand-300 transition hover:scale-105 focus-visible:outline">
-        <Logo compact className="h-8 w-8 object-contain" />
-        {unread && <span className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-clay-500" aria-hidden />}
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex min-h-12 items-center rounded-full bg-forest-800 px-6 text-[11px] font-semibold uppercase tracking-[.16em] text-white shadow-soft transition hover:bg-forest-700 focus-visible:outline">
+        Chat with us
+        {unread && <span className="absolute right-1 top-1 h-3 w-3 rounded-full border-2 border-white bg-clay-400" aria-hidden />}
       </button>
     );
   }
@@ -67,7 +66,6 @@ export function SupportWidget() {
   return (
     <section role="dialog" aria-label="Customer support" className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] animate-sheet flex-col overflow-hidden rounded-t-3xl border border-sand-200 bg-white shadow-2xl sm:inset-x-auto sm:bottom-4 sm:right-4 sm:h-[34rem] sm:w-[22rem] sm:rounded-3xl">
       <header className="flex items-center gap-3 bg-forest-800 px-4 py-3 text-white">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white"><Logo compact className="h-6 w-6 object-contain" /></span>
         <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">Arlanda Tours and Travel Support</p><p className="text-xs text-forest-100">Automated assistant</p></div>
         <button type="button" onClick={() => setOpen(false)} className="rounded-lg px-2 py-1.5 text-xs font-semibold hover:bg-white/15" aria-label="Minimise chat">Minimise</button>
         <button type="button" onClick={() => { setOpen(false); setMsgs([]); setError(null); }} className="rounded-lg px-2 py-1.5 text-xs font-semibold hover:bg-white/15" aria-label="Close chat and clear conversation">Close</button>
