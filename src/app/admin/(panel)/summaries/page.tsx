@@ -17,7 +17,7 @@ export default async function Summaries() {
       {me.canWrite && (
         <section className="card p-5" aria-label="Create a summary">
           <h2 className="font-sans text-sm font-semibold">Create a summary</h2>
-          {!aiConfigured() && <p className="mt-2 rounded-lg bg-clay-50 px-3 py-2 text-sm text-clay-800">AI is not configured yet. Add <code>HF_API_KEY</code> in your server environment to enable summaries.</p>}
+          {!aiConfigured() && <p className="mt-2 rounded-lg bg-clay-50 px-3 py-2 text-sm text-clay-800">AI is not configured yet. Add <code>GROQ_API_KEY</code> in your server environment to enable summaries.</p>}
           <ActionForm action={generateRangeSummary} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div><label htmlFor="focus" className="label !mb-1 text-xs">Focus</label><select id="focus" name="focus" className="field">{Object.entries(FOCUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             <div><label htmlFor="from" className="label !mb-1 text-xs">From</label><input id="from" name="from" type="date" className="field" /></div>
