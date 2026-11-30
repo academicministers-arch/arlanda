@@ -108,7 +108,7 @@ export default async function FeedbackDetail({ params }: { params: Promise<{ id:
                 <p className="mt-2 text-xs text-ink-mute">{fmtDate(summary.createdAt)} · {summary.model}</p>
               </div>
             ) : <p className="mt-2 text-sm text-ink-mute">No summary yet.</p>}
-            {me.canWrite && (aiConfigured() ? <ActionForm action={summarizeFeedbackAction} className="mt-3"><input type="hidden" name="id" value={id} /><SubmitButton className="btn-outline btn-sm" pendingText="Summarising…">{summary ? "Regenerate" : "Generate summary"}</SubmitButton></ActionForm> : <p className="mt-3 text-xs text-ink-mute">AI is not configured (HF_API_KEY).</p>)}
+            {me.canWrite && (aiConfigured() ? <ActionForm action={summarizeFeedbackAction} className="mt-3"><input type="hidden" name="id" value={id} /><SubmitButton className="btn-outline btn-sm" pendingText="Summarising…">{summary ? "Regenerate" : "Generate summary"}</SubmitButton></ActionForm> : <p className="mt-3 text-xs text-ink-mute">AI is not configured (GROQ_API_KEY).</p>)}
           </section>
 
           {me.canWrite && (
