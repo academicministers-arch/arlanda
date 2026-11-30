@@ -36,7 +36,7 @@ export default async function SettingsPage() {
         <h2 className="font-sans text-sm font-semibold">Connections</h2>
         <ul className="mt-1 divide-y divide-sand-200">
           <Status ok label="Turso database" note="Connected (this page loaded from it)." />
-          <Status ok={aiConfigured()} label="Hugging Face AI" note={aiConfigured() ? `Model: ${aiModel()}` : "Add HF_API_KEY. Until then the chat widget uses standard replies and summaries are unavailable."} />
+          <Status ok={aiConfigured()} label="Groq AI" note={aiConfigured() ? `Model: ${aiModel()}` : "Add GROQ_API_KEY. Until then the chat widget uses standard replies and summaries are unavailable."} />
           <Status ok={imageKitConfigured()} label="ImageKit images" note={imageKitConfigured() ? "Uploads and optimised delivery are on." : "Add IMAGEKIT_PUBLIC_KEY, IMAGEKIT_PRIVATE_KEY and IMAGEKIT_URL_ENDPOINT to enable uploads."} />
         </ul>
         <p className="mt-2 text-xs text-ink-mute">Keys are set in your hosting environment and are never shown here.</p>
