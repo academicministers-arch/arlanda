@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, desc, eq } from "drizzle-orm";
-import { ArrowLeft, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, Download, Sparkles, Star } from "lucide-react";
 import { db } from "@/lib/db/client";
 import { adminNotes, aiSummaries, feedback, feedbackAnswers, feedbackTags, formVersions } from "@/lib/db/schema";
 import { requireAdmin } from "@/lib/auth";
@@ -38,6 +38,7 @@ export default async function FeedbackDetail({ params }: { params: Promise<{ id:
         {f.reviewStatus === "unreviewed" ? <span className="rounded-full bg-clay-50 px-2.5 py-1 text-xs font-medium text-clay-800">Unreviewed</span> : <span className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-medium">Reviewed{f.reviewedBy ? ` by ${f.reviewedBy}` : ""}</span>}
         {f.resolution === "open" && <span className="rounded-full bg-clay-50 px-2.5 py-1 text-xs font-medium text-clay-800">Follow-up open</span>}
         {f.resolution === "resolved" && <span className="rounded-full bg-forest-50 px-2.5 py-1 text-xs font-medium text-forest-800">Resolved</span>}
+        <a href={`/api/admin/feedback/${id}/pdf`} className="btn-outline btn-sm ml-auto"><Download className="h-3.5 w-3.5" aria-hidden /> Download PDF</a>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_22rem]">
@@ -108,7 +109,7 @@ export default async function FeedbackDetail({ params }: { params: Promise<{ id:
                 <p className="mt-2 text-xs text-ink-mute">{fmtDate(summary.createdAt)} · {summary.model}</p>
               </div>
             ) : <p className="mt-2 text-sm text-ink-mute">No summary yet.</p>}
-            {me.canWrite && (aiConfigured() ? <ActionForm action={summarizeFeedbackAction} className="mt-3"><input type="hidden" name="id" value={id} /><SubmitButton className="btn-outline btn-sm" pendingText="Summarising…">{summary ? "Regenerate" : "Generate summary"}</SubmitButton></ActionForm> : <p className="mt-3 text-xs text-ink-mute">AI is not configured (GROQ_API_KEY).</p>)}
+            {me.canWrite && (aiConfigured() ? <ActionForm action={summarizeFeedbackAction} className="mt-3"><input type="hidden" name="id" value={id} /><SubmitButton className="btn-outline btn-sm" pendingText="Summarising…">{summary ? "Regenerate" : "Generate summary"}</SubmitButton></ActionForm> : <p className="mt-3 text-xs text-ink-mute">AI is not configured (HF_API_KEY).</p>)}
           </section>
 
           {me.canWrite && (
