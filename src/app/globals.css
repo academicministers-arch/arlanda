@@ -32,71 +32,23 @@
 }
 
 /* =====================================================================================
-   Admin dark dashboard. Everything is scoped to .admin-dark so the public site is untouched.
-   The same brown / gold brand colours are used, just on dark panels with soft shadows.
+   Admin: warm, soft "pill" dashboard. Scoped to .admin-ui so the public site is untouched.
+   Same brand browns and golds as the website; only the shapes, spacing and charts change.
    ===================================================================================== */
-.admin-dark {
-  --a-text: #f3ebe3; --a-soft: #d6c7b8; --a-mute: #a8958a; --a-line: rgba(255, 255, 255, .08);
-  --a-gold: #e9b43c; --a-gold2: #f2c860; --a-panel: #33251e;
-  color: var(--a-text); color-scheme: dark;
+.admin-ui { color: #2b211c; }
+.admin-ui :is(h1, h2, h3, h4) { font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif; font-weight: 700; letter-spacing: -.015em; }
+.admin-ui h1 { font-size: 1.875rem; line-height: 1.15; color: #33251e; }
+.admin-ui .card, .admin-ui .admin-dialog {
+  border-radius: 1.5rem; border-color: #eadfd2; background: #fff;
+  box-shadow: 0 1px 2px rgba(51, 37, 30, .04), 0 14px 34px -18px rgba(51, 37, 30, .2);
 }
-.admin-dark :focus-visible { outline-color: var(--a-gold2); }
-.admin-dark ::selection { background: rgba(233, 180, 60, .35); }
-
-/* Text */
-.admin-dark .text-ink, .admin-dark .hover\:text-ink:hover { color: var(--a-text); }
-.admin-dark .text-ink-soft { color: var(--a-soft); }
-.admin-dark .text-ink-mute, .admin-dark .hint { color: var(--a-mute); }
-.admin-dark .text-forest-600, .admin-dark .text-forest-700, .admin-dark .text-forest-800 { color: var(--a-gold2); }
-.admin-dark .text-clay-500, .admin-dark .text-clay-600, .admin-dark .text-clay-700 { color: var(--a-gold); }
-.admin-dark .text-clay-800, .admin-dark .text-clay-900 { color: var(--a-gold2); }
-.admin-dark .text-red-700, .admin-dark .text-red-800, .admin-dark .text-red-900, .admin-dark .err { color: #f6b8a8; }
-.admin-dark .text-sand-300 { color: rgba(255, 255, 255, .25); }
-.admin-dark .eyebrow { color: var(--a-gold); }
-.admin-dark .label { color: var(--a-text); }
-
-/* Surfaces and lines */
-.admin-dark .bg-white { background: var(--a-panel); }
-.admin-dark .bg-sand-50 { background: rgba(0, 0, 0, .18); }
-.admin-dark .bg-sand-100 { background: rgba(255, 255, 255, .06); }
-.admin-dark .bg-sand-200 { background: rgba(255, 255, 255, .12); }
-.admin-dark .hover\:bg-sand-100:hover, .admin-dark .hover\:bg-sand-50:hover { background: rgba(255, 255, 255, .07); }
-.admin-dark .border-sand-200, .admin-dark .border-sand-300 { border-color: var(--a-line); }
-.admin-dark .divide-sand-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--a-line); }
-.admin-dark .ring-sand-300 { --tw-ring-color: rgba(255, 255, 255, .12); }
-.admin-dark .ring-clay-200 { --tw-ring-color: rgba(233, 180, 60, .3); }
-.admin-dark .bg-ink\/50 { background: rgba(0, 0, 0, .6); }
-
-/* Gold tints (replace the light green / yellow tints) */
-.admin-dark .bg-forest-50, .admin-dark .bg-clay-50, .admin-dark .bg-clay-100,
-.admin-dark .bg-clay-50\/50, .admin-dark .bg-clay-50\/40 { background: rgba(233, 180, 60, .13); }
-.admin-dark .hover\:bg-forest-100:hover { background: rgba(233, 180, 60, .22); }
-.admin-dark .border-clay-300 { border-color: rgba(233, 180, 60, .4); }
-.admin-dark .bg-forest-600, .admin-dark .bg-forest-700 { background: linear-gradient(90deg, #f2c860, #e9b43c); color: #33251e; }
-.admin-dark .accent-forest-700 { accent-color: var(--a-gold); }
-.admin-dark .file\:bg-forest-50::file-selector-button { background: rgba(233, 180, 60, .16); }
-.admin-dark .file\:text-forest-800::file-selector-button { color: var(--a-gold2); }
-
-/* Errors */
-.admin-dark .bg-red-50 { background: rgba(239, 100, 80, .14); }
-.admin-dark .hover\:bg-red-50:hover { background: rgba(239, 100, 80, .22); }
-.admin-dark .border-red-300 { border-color: rgba(239, 100, 80, .4); }
-
-/* Panels, inputs and buttons */
-.admin-dark .card, .admin-dialog {
-  background: linear-gradient(145deg, #3a2a22, #2f221b); border: 1px solid rgba(255, 255, 255, .06);
-  border-radius: 1.1rem; box-shadow: 10px 10px 28px rgba(0, 0, 0, .35), -4px -4px 14px rgba(255, 255, 255, .025);
-}
-.admin-dialog { color: var(--a-text); }
-.admin-dark .field { background: rgba(0, 0, 0, .28); border-color: rgba(255, 255, 255, .1); color: var(--a-text); }
-.admin-dark .field::placeholder { color: #8a786d; }
-.admin-dark .field:focus { border-color: var(--a-gold); box-shadow: 0 0 0 2px rgba(233, 180, 60, .25); }
-.admin-dark select.field option { background: #33251e; color: #f3ebe3; }
-.admin-dark .btn-primary, .admin-dark .btn-primary:hover {
-  background: linear-gradient(90deg, #f2c860, #e9b43c); color: #33251e; box-shadow: 0 8px 20px -8px rgba(233, 180, 60, .55);
-}
-.admin-dark .btn-primary:hover { filter: brightness(1.08); }
-.admin-dark .btn-outline { background: transparent; border-color: rgba(255, 255, 255, .18); color: var(--a-text); }
-.admin-dark .btn-outline:hover { background: rgba(255, 255, 255, .08); }
-.admin-dark .btn-danger { background: #b9452f; }
-.admin-dark .btn-danger:hover { background: #a03a27; }
+.admin-ui .btn { border-radius: 9999px; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
+.admin-ui .btn-sm { border-radius: 9999px; font-size: 12px; padding-inline: .9rem; }
+.admin-ui .btn-primary { background: #46342b; color: #fff; }
+.admin-ui .btn-primary:hover { background: #33251e; }
+.admin-ui .btn-outline { background: #fff; border-color: #e2d4c4; color: #46342b; }
+.admin-ui .btn-outline:hover { background: #faf6f1; }
+.admin-ui input.field, .admin-ui select.field { border-radius: 9999px; padding-inline: 1rem; background-color: #fffdfb; border-color: #e6d6c2; }
+.admin-ui textarea.field { border-radius: 1.1rem; background-color: #fffdfb; border-color: #e6d6c2; }
+.admin-ui .field:focus { border-color: #d9a22a; box-shadow: 0 0 0 3px rgba(217, 162, 42, .22); }
+.admin-ui .eyebrow { letter-spacing: .18em; }
