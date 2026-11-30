@@ -8,7 +8,7 @@ import type { ActionResult } from "@/components/admin/ui";
 
 export async function generateRangeSummary(_: ActionResult, fd: FormData): Promise<ActionResult> {
   let me; try { me = await assertAdmin("admin"); } catch (e) { return { error: (e as Error).message }; }
-  if (!aiConfigured()) return { error: "AI is not configured. Add HF_API_KEY to the server environment." };
+  if (!aiConfigured()) return { error: "AI is not configured. Add GROQ_API_KEY to the server environment." };
   if (!rateLimit(`sum:${me.id}`, 30, 60 * 60_000).ok) return { error: "Please wait a little before generating more summaries." };
   const g = (k: string) => String(fd.get(k) ?? "") || undefined;
   const focus = (g("focus") ?? "general") as Focus;
