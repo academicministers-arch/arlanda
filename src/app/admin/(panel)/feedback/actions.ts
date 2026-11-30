@@ -43,7 +43,7 @@ export async function addNote(_: ActionResult, fd: FormData): Promise<ActionResu
 
 export async function summarizeFeedbackAction(_: ActionResult, fd: FormData): Promise<ActionResult> {
   const g = await guard(); if (!g.me) return { error: g.error };
-  if (!aiConfigured()) return { error: "AI is not configured. Add HF_API_KEY to the server environment." };
+  if (!aiConfigured()) return { error: "AI is not configured. Add GROQ_API_KEY to the server environment." };
   if (!rateLimit(`sum:${g.me.id}`, 30, 60 * 60_000).ok) return { error: "Please wait a little before generating more summaries." };
   try { await summarizeOne(idOf(fd), g.me.id); } catch (e) { return { error: e instanceof AiUnavailable ? "The AI service is not responding right now. Please try again shortly." : (e as Error).message }; }
   revalidatePath(`/admin/feedback/${idOf(fd)}`);
