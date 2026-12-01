@@ -12,7 +12,7 @@ import { aiConfigured } from "@/lib/ai";
 import { ActionForm, ConfirmAction, SubmitButton } from "@/components/admin/ui";
 import { addNote, deleteFeedback, setResolution, setReviewed, summarizeFeedbackAction } from "../actions";
 
-export const metadata = { title: "Feedback record" };
+export const metadata = { title: "Personal information record" };
 
 export default async function FeedbackDetail({ params }: { params: Promise<{ id: string }> }) {
   const me = await requireAdmin();
@@ -31,9 +31,9 @@ export default async function FeedbackDetail({ params }: { params: Promise<{ id:
 
   return (
     <div className="space-y-5">
-      <Link href="/admin/feedback" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink"><ArrowLeft className="h-4 w-4" /> All feedback</Link>
+      <Link href="/admin/feedback" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink"><ArrowLeft className="h-4 w-4" /> All personal information</Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl">Feedback <span className="font-mono text-xl text-forest-700">{f.ref}</span></h1>
+        <h1 className="text-2xl">Personal information <span className="font-mono text-xl text-forest-700">{f.ref}</span></h1>
         <span className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-medium capitalize">{f.kind}</span>
         {f.reviewStatus === "unreviewed" ? <span className="rounded-full bg-clay-50 px-2.5 py-1 text-xs font-medium text-clay-800">Unreviewed</span> : <span className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-medium">Reviewed{f.reviewedBy ? ` by ${f.reviewedBy}` : ""}</span>}
         {f.resolution === "open" && <span className="rounded-full bg-clay-50 px-2.5 py-1 text-xs font-medium text-clay-800">Follow-up open</span>}
@@ -109,14 +109,14 @@ export default async function FeedbackDetail({ params }: { params: Promise<{ id:
                 <p className="mt-2 text-xs text-ink-mute">{fmtDate(summary.createdAt)} · {summary.model}</p>
               </div>
             ) : <p className="mt-2 text-sm text-ink-mute">No summary yet.</p>}
-            {me.canWrite && (aiConfigured() ? <ActionForm action={summarizeFeedbackAction} className="mt-3"><input type="hidden" name="id" value={id} /><SubmitButton className="btn-outline btn-sm" pendingText="Summarising…">{summary ? "Regenerate" : "Generate summary"}</SubmitButton></ActionForm> : <p className="mt-3 text-xs text-ink-mute">AI is not configured (HF_API_KEY).</p>)}
+            {me.canWrite && (aiConfigured() ? <ActionForm action={summarizeFeedbackAction} className="mt-3"><input type="hidden" name="id" value={id} /><SubmitButton className="btn-outline btn-sm" pendingText="Summarising…">{summary ? "Regenerate" : "Generate summary"}</SubmitButton></ActionForm> : <p className="mt-3 text-xs text-ink-mute">AI is not configured (GROQ_API_KEY).</p>)}
           </section>
 
           {me.canWrite && (
             <section className="card p-5" aria-label="Danger zone">
               <h2 className="font-sans text-sm font-semibold text-red-800">Delete this record</h2>
               <p className="mt-1 text-xs text-ink-mute">Permanently removes the response, its answers and notes. Use for data-removal requests.</p>
-              <div className="mt-3"><ConfirmAction action={deleteFeedback} fields={hidden} label="Delete feedback" title="Delete this feedback?" description="This cannot be undone. The response, answers, notes and AI summary will be permanently removed." confirmLabel="Delete permanently" danger className="btn-outline btn-sm !border-red-300 !text-red-800" /></div>
+              <div className="mt-3"><ConfirmAction action={deleteFeedback} fields={hidden} label="Delete record" title="Delete this personal information record?" description="This cannot be undone. The response, answers, notes and AI summary will be permanently removed." confirmLabel="Delete permanently" danger className="btn-outline btn-sm !border-red-300 !text-red-800" /></div>
             </section>
           )}
         </div>
