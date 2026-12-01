@@ -4,42 +4,43 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colour tokens. The website uses the warm brown/gold set below; the admin area (.admin-ui) swaps in its own blue set. */
+/* Colour tokens. The website uses the logo colours: royal navy ("forest"), sunshine yellow ("clay") on warm cream ("sand").
+   The admin area (.admin-ui) swaps in its own blue set. */
 :root {
-  --forest-50: 248 243 238;
-  --forest-100: 239 230 220;
-  --forest-200: 220 203 184;
-  --forest-300: 194 168 142;
-  --forest-400: 160 128 106;
-  --forest-500: 130 97 78;
-  --forest-600: 107 78 63;
-  --forest-700: 90 67 55;
-  --forest-800: 70 52 43;
-  --forest-900: 51 37 30;
-  --clay-50: 255 249 232;
-  --clay-100: 253 239 196;
-  --clay-200: 249 222 140;
-  --clay-300: 242 200 96;
-  --clay-400: 233 180 60;
-  --clay-500: 217 162 42;
-  --clay-600: 184 132 22;
-  --clay-700: 148 103 18;
-  --clay-800: 112 80 15;
-  --clay-900: 82 58 12;
-  --sand-50: 250 246 241;
-  --sand-100: 243 236 227;
-  --sand-200: 230 218 203;
-  --sand-300: 211 193 171;
-  --ink: 43 33 28;
-  --ink-soft: 84 68 59;
-  --ink-mute: 122 104 92;
+  --forest-50: 241 245 252;
+  --forest-100: 225 234 248;
+  --forest-200: 195 211 240;
+  --forest-300: 147 175 224;
+  --forest-400: 95 132 203;
+  --forest-500: 58 98 173;
+  --forest-600: 38 79 152;
+  --forest-700: 24 60 132;
+  --forest-800: 18 48 107;
+  --forest-900: 12 34 80;
+  --clay-50: 255 251 230;
+  --clay-100: 255 243 184;
+  --clay-200: 255 233 127;
+  --clay-300: 255 221 71;
+  --clay-400: 252 204 0;
+  --clay-500: 232 184 0;
+  --clay-600: 194 150 0;
+  --clay-700: 148 111 0;
+  --clay-800: 107 80 0;
+  --clay-900: 74 55 0;
+  --sand-50: 253 250 243;
+  --sand-100: 247 241 228;
+  --sand-200: 235 226 207;
+  --sand-300: 216 203 176;
+  --ink: 23 32 51;
+  --ink-soft: 68 80 106;
+  --ink-mute: 107 119 144;
 }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { @apply bg-sand-50 font-sans text-ink antialiased; }
-  h1, h2, h3, h4 { @apply font-display font-semibold tracking-tight; }
-  .nav-link { @apply text-[11px] font-semibold uppercase tracking-[.14em]; }
+  h1, h2, h3, h4 { @apply font-sans font-bold tracking-tight; }
+  .nav-link { @apply text-sm font-medium; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-forest-600; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -48,15 +49,15 @@
 }
 
 @layer components {
-  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[.12em] transition focus-visible:outline disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition focus-visible:outline disabled:cursor-not-allowed disabled:opacity-60; }
   .btn-primary { @apply btn bg-forest-700 text-white shadow-soft hover:bg-forest-800; }
-  .btn-clay { @apply btn bg-clay-600 text-white shadow-soft hover:bg-clay-700; }
-  .btn-outline { @apply btn border border-forest-700/40 bg-white/60 text-forest-800 hover:bg-forest-50; }
+  .btn-clay { @apply btn bg-clay-400 text-forest-900 shadow-soft hover:bg-clay-300; }
+  .btn-outline { @apply btn border border-forest-700/30 bg-white text-forest-800 hover:bg-forest-50; }
   .btn-danger { @apply btn bg-red-700 text-white hover:bg-red-800; }
-  .btn-sm { @apply min-h-9 rounded px-3 py-1.5 text-[11px]; }
-  .card { @apply rounded-xl border border-sand-200 bg-white shadow-soft; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[.22em] text-clay-600; }
-  .field { @apply block w-full rounded-lg border border-sand-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute/70 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/25; }
+  .btn-sm { @apply min-h-9 rounded-md px-3 py-1.5 text-xs; }
+  .card { @apply rounded-2xl border border-sand-200 bg-white shadow-soft; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.16em] text-clay-700; }
+  .field { @apply block w-full rounded-lg border border-sand-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute/70 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/20; }
   .label { @apply mb-1.5 block text-sm font-medium text-ink; }
   .hint { @apply mt-1 text-xs text-ink-mute; }
   .err { @apply mt-1.5 text-xs font-medium text-red-700; }
