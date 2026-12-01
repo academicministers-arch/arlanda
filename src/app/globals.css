@@ -4,6 +4,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colour tokens. The website uses the warm brown/gold set below; the admin area (.admin-ui) swaps in its own blue set. */
+:root {
+  --forest-50: 248 243 238;
+  --forest-100: 239 230 220;
+  --forest-200: 220 203 184;
+  --forest-300: 194 168 142;
+  --forest-400: 160 128 106;
+  --forest-500: 130 97 78;
+  --forest-600: 107 78 63;
+  --forest-700: 90 67 55;
+  --forest-800: 70 52 43;
+  --forest-900: 51 37 30;
+  --clay-50: 255 249 232;
+  --clay-100: 253 239 196;
+  --clay-200: 249 222 140;
+  --clay-300: 242 200 96;
+  --clay-400: 233 180 60;
+  --clay-500: 217 162 42;
+  --clay-600: 184 132 22;
+  --clay-700: 148 103 18;
+  --clay-800: 112 80 15;
+  --clay-900: 82 58 12;
+  --sand-50: 250 246 241;
+  --sand-100: 243 236 227;
+  --sand-200: 230 218 203;
+  --sand-300: 211 193 171;
+  --ink: 43 33 28;
+  --ink-soft: 84 68 59;
+  --ink-mute: 122 104 92;
+}
+
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { @apply bg-sand-50 font-sans text-ink antialiased; }
@@ -32,23 +63,103 @@
 }
 
 /* =====================================================================================
-   Admin: warm, soft "pill" dashboard. Scoped to .admin-ui so the public site is untouched.
-   Same brand browns and golds as the website; only the shapes, spacing and charts change.
+   Admin dashboard: clean blue light theme with a navy dark mode. Everything is scoped to
+   .admin-ui, so the public website keeps its own look.
    ===================================================================================== */
-.admin-ui { color: #2b211c; }
-.admin-ui :is(h1, h2, h3, h4) { font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif; font-weight: 700; letter-spacing: -.015em; }
-.admin-ui h1 { font-size: 1.875rem; line-height: 1.15; color: #33251e; }
-.admin-ui .card, .admin-ui .admin-dialog {
-  border-radius: 1.5rem; border-color: #eadfd2; background: #fff;
-  box-shadow: 0 1px 2px rgba(51, 37, 30, .04), 0 14px 34px -18px rgba(51, 37, 30, .2);
+.admin-ui {
+  --forest-50: 239 244 253;
+  --forest-100: 230 237 250;
+  --forest-200: 200 216 245;
+  --forest-300: 150 181 234;
+  --forest-400: 95 141 223;
+  --forest-500: 74 127 220;
+  --forest-600: 58 120 220;
+  --forest-700: 48 111 214;
+  --forest-800: 37 86 173;
+  --forest-900: 27 42 74;
+  --clay-50: 255 240 244;
+  --clay-100: 255 224 232;
+  --clay-200: 253 196 211;
+  --clay-300: 249 154 180;
+  --clay-400: 246 106 146;
+  --clay-500: 244 75 126;
+  --clay-600: 224 52 104;
+  --clay-700: 191 37 86;
+  --clay-800: 155 29 71;
+  --clay-900: 116 22 54;
+  --sand-50: 249 249 251;
+  --sand-100: 242 244 248;
+  --sand-200: 232 235 242;
+  --sand-300: 213 218 229;
+  --ink: 28 36 56;
+  --ink-soft: 74 84 104;
+  --ink-mute: 125 135 154;
+  --card: 255 255 255;
+  --primary: 48 111 214;
+  --primary-dark: 37 86 173;
+  --c-blue: #306fd6; --c-cyan: #1cc2fb; --c-teal: #23cdc6; --c-pink: #f44b7e; --c-yellow: #e9ce1c;
+  --c-grid: #e8ebf2; --c-text: #7d879a; --c-tip: #ffffff;
+  color: rgb(var(--ink));
+  font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
-.admin-ui .btn { border-radius: 9999px; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
-.admin-ui .btn-sm { border-radius: 9999px; font-size: 12px; padding-inline: .9rem; }
-.admin-ui .btn-primary { background: #46342b; color: #fff; }
-.admin-ui .btn-primary:hover { background: #33251e; }
-.admin-ui .btn-outline { background: #fff; border-color: #e2d4c4; color: #46342b; }
-.admin-ui .btn-outline:hover { background: #faf6f1; }
-.admin-ui input.field, .admin-ui select.field { border-radius: 9999px; padding-inline: 1rem; background-color: #fffdfb; border-color: #e6d6c2; }
-.admin-ui textarea.field { border-radius: 1.1rem; background-color: #fffdfb; border-color: #e6d6c2; }
-.admin-ui .field:focus { border-color: #d9a22a; box-shadow: 0 0 0 3px rgba(217, 162, 42, .22); }
-.admin-ui .eyebrow { letter-spacing: .18em; }
+html.adm-dark .admin-ui {
+  color-scheme: dark;
+  --forest-50: 30 45 76;
+  --forest-100: 36 54 89;
+  --forest-200: 47 70 118;
+  --forest-300: 66 106 168;
+  --forest-400: 91 139 216;
+  --forest-500: 86 144 238;
+  --forest-600: 91 147 238;
+  --forest-700: 77 134 230;
+  --forest-800: 170 197 245;
+  --forest-900: 232 238 250;
+  --clay-50: 58 30 44;
+  --clay-100: 74 36 55;
+  --clay-200: 99 45 69;
+  --clay-300: 244 114 154;
+  --clay-400: 246 106 146;
+  --clay-500: 244 75 126;
+  --clay-600: 250 112 152;
+  --clay-700: 251 135 170;
+  --clay-800: 253 164 192;
+  --clay-900: 254 205 219;
+  --sand-50: 26 33 45;
+  --sand-100: 37 45 59;
+  --sand-200: 42 51 65;
+  --sand-300: 57 68 88;
+  --ink: 230 234 242;
+  --ink-soft: 179 188 205;
+  --ink-mute: 138 148 168;
+  --card: 31 37 49;
+  --primary: 77 134 230;
+  --primary-dark: 48 111 214;
+  --c-grid: #2a3341; --c-text: #8a94a8; --c-tip: #1f2531;
+}
+.admin-ui .font-display, .admin-ui :is(h1, h2, h3, h4) { font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif; }
+.admin-ui :is(h1, h2, h3, h4) { font-weight: 700; letter-spacing: -.01em; }
+.admin-ui h1 { font-size: 1.5rem; line-height: 1.2; color: rgb(var(--forest-900)); }
+.admin-ui .bg-white { background-color: rgb(var(--card)); }
+.admin-ui .card, .admin-ui .admin-dialog {
+  border-radius: .75rem; border-color: rgb(var(--sand-200)); background: rgb(var(--card));
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .04);
+}
+html.adm-dark .admin-ui .card, html.adm-dark .admin-ui .admin-dialog { box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.admin-ui .btn { border-radius: .5rem; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; min-height: 2.5rem; box-shadow: none; }
+.admin-ui .btn-sm { border-radius: .5rem; font-size: 12px; min-height: 2.25rem; padding-inline: .85rem; }
+.admin-ui .btn-primary { background: rgb(var(--primary)); color: #fff; }
+.admin-ui .btn-primary:hover { background: rgb(var(--primary-dark)); }
+.admin-ui .btn-outline { background: rgb(var(--card)); border-color: rgb(var(--sand-300)); color: rgb(var(--ink)); }
+.admin-ui .btn-outline:hover { background: rgb(var(--sand-100)); }
+.admin-ui .bg-forest-600, .admin-ui .bg-forest-700 { background-color: #306fd6; }
+.admin-ui .bg-forest-800 { background-color: #2556ad; }
+.admin-ui .bg-forest-900 { background-color: #1b2a4a; }
+html.adm-dark .admin-ui .bg-forest-900 { background-color: #33415c; }
+.admin-ui .field, .admin-ui input.field, .admin-ui select.field, .admin-ui textarea.field {
+  border-radius: .5rem; background-color: rgb(var(--card)); border-color: rgb(var(--sand-300)); color: rgb(var(--ink));
+}
+.admin-ui .field:focus { border-color: rgb(var(--primary)); box-shadow: 0 0 0 3px rgb(var(--primary) / .2); }
+.admin-ui :focus-visible { outline-color: rgb(var(--primary)); }
+.admin-ui .eyebrow { letter-spacing: .14em; color: rgb(var(--forest-700)); }
+.admin-ui table thead { background-color: rgb(var(--sand-100)); }
+.admin-ui ::selection { background: rgb(var(--primary) / .25); }
