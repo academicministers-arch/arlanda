@@ -14,14 +14,14 @@ export function PhotoGrid() {
     <div className="mb-16 sm:mb-24">
       <ul className="grid gap-3 sm:gap-4 md:grid-cols-5">
         {first && (
-          <li className={`${frame} md:col-span-3`}>
-            <img src={first.img.src} alt={first.img.alt} loading="lazy" decoding="async" style={{ objectPosition: first.position ?? "50% 50%" }} className="aspect-[3/2] h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          <li className={`${frame} md:col-span-3 md:h-[26rem]`}>
+            <img src={first.img.src} alt={first.img.alt} loading="lazy" decoding="async" style={{ objectPosition: first.position ?? "50% 50%" }} className="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-105 md:aspect-auto md:h-full" />
             <span className={cap}>{first.title}</span>
           </li>
         )}
         {second && (
-          <li className={`${frame} md:col-span-2`}>
-            <img src={second.img.src} alt={second.img.alt} width={second.img.w} height={second.img.h} loading="lazy" decoding="async" style={{ objectPosition: second.position ?? "50% 30%" }} className="aspect-[4/5] h-full w-full object-cover transition duration-500 group-hover:scale-105 md:aspect-auto" />
+          <li className={`${frame} md:col-span-2 md:h-[26rem]`}>
+            <img src={second.img.src} alt={second.img.alt} width={second.img.w} height={second.img.h} loading="lazy" decoding="async" style={{ objectPosition: second.position ?? "50% 30%" }} className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105 md:aspect-auto md:h-full" />
             <span className={cap}>{second.title}</span>
           </li>
         )}
