@@ -12,5 +12,11 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const me = await requireAdmin();
   const [{ n }] = await db.select({ n: count() }).from(feedback).where(eq(feedback.reviewStatus, "unreviewed"));
   async function logout() { "use server"; await endSession(); redirect("/admin/login"); }
-  return <AdminShell user={{ name: me.name, role: me.role }} unreviewed={n} logout={logout}>{children}</AdminShell>;
+  return (
+    <>
+      {/* Applies the saved light/dark choice before the page paints, so there is no flash. */}
+      <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('arl-admin-theme')==='dark')document.documentElement.classList.add('adm-dark')}catch(e){}" }} />
+      <AdminShell user={{ name: me.name, role: me.role }} unreviewed={n} logout={logout}>{children}</AdminShell>
+    </>
+  );
 }
