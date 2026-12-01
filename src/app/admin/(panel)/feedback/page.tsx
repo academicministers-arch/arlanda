@@ -8,7 +8,7 @@ import { feedbackConditions, PAGE_SIZE, type ListParams } from "@/lib/feedback-q
 import { TOPICS } from "@/lib/forms/types";
 import { fmtDate } from "@/lib/utils";
 
-export const metadata = { title: "Feedback" };
+export const metadata = { title: "Personal Information" };
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function FeedbackList({ searchParams }: { searchParams: SP }) {
@@ -29,11 +29,11 @@ export default async function FeedbackList({ searchParams }: { searchParams: SP 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><h1 className="text-2xl">Feedback</h1><p className="text-sm text-ink-mute">{n} response{n === 1 ? "" : "s"}{active ? " match your filters" : " in total"}</p></div>
+        <div><h1 className="text-2xl">Personal Information</h1><p className="text-sm text-ink-mute">{n} response{n === 1 ? "" : "s"}{active ? " match your filters" : " in total"}</p></div>
         {me.canWrite && <a href={`/api/admin/export?${qs({})}`} className="btn-outline btn-sm"><Download className="h-3.5 w-3.5" /> Export CSV</a>}
       </div>
 
-      <form method="get" className="card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Filter feedback">
+      <form method="get" className="card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Filter personal information">
         <div className="sm:col-span-2"><label htmlFor="q" className="label !mb-1 text-xs">Search {me.canSeeContact ? "name, phone, email or reference" : "name or reference"}</label>
           <div className="relative"><Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-ink-mute" aria-hidden /><input id="q" name="q" defaultValue={p.q} className="field !pl-9" /></div></div>
         <Sel id="rating" label="Rating" v={p.rating} opts={[["5", "5 stars"], ["4", "4 stars"], ["3", "3 stars"], ["2", "2 stars"], ["1", "1 star"]]} all="Any rating" />
@@ -45,12 +45,12 @@ export default async function FeedbackList({ searchParams }: { searchParams: SP 
       </form>
 
       {rows.length === 0 ? (
-        <div className="card flex flex-col items-center p-12 text-center"><Inbox className="h-10 w-10 text-sand-300" aria-hidden /><h2 className="mt-3 text-lg">{active ? "No feedback matches these filters" : "No feedback yet"}</h2><p className="mt-1 text-sm text-ink-soft">{active ? "Try removing a filter." : "Responses will appear here as guests submit the forms."}</p></div>
+        <div className="card flex flex-col items-center p-12 text-center"><Inbox className="h-10 w-10 text-sand-300" aria-hidden /><h2 className="mt-3 text-lg">{active ? "No personal information matches these filters" : "No personal information yet"}</h2><p className="mt-1 text-sm text-ink-soft">{active ? "Try removing a filter." : "Responses will appear here as guests submit the forms."}</p></div>
       ) : (
         <div className="card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[44rem] text-left text-sm">
-              <caption className="sr-only">Feedback submissions</caption>
+              <caption className="sr-only">Personal information submissions</caption>
               <thead className="bg-sand-100 text-xs uppercase tracking-wide text-ink-mute"><tr><th className="px-4 py-3 font-semibold">Reference</th><th className="px-4 py-3 font-semibold">Submitted</th><th className="px-4 py-3 font-semibold">Guest</th><th className="px-4 py-3 font-semibold">Service</th><th className="px-4 py-3 font-semibold">Rating</th><th className="px-4 py-3 font-semibold">Status</th></tr></thead>
               <tbody className="divide-y divide-sand-200">
                 {rows.map((r) => (
