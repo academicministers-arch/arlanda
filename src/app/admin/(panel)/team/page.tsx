@@ -7,7 +7,7 @@ import { ActionForm, SubmitButton } from "@/components/admin/ui";
 import { changeRole, createUser, resetUserPassword, setUserActive } from "./actions";
 
 export const metadata = { title: "Team" };
-const ROLE_HELP = "Owner: everything, including managing the team. Admin: manage feedback, forms and content. Viewer: read-only, without guest contact details.";
+const ROLE_HELP = "Owner: everything, including managing the team. Admin: manage personal information, forms and content. Viewer: read-only, without guest contact details.";
 
 export default async function Team() {
   const me = await requireAdmin("owner");
