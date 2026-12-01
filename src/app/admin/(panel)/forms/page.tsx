@@ -11,11 +11,11 @@ export default async function FormsIndex() {
   const states = await Promise.all((["accommodation"] as const).map(async (k) => ({ k, ...(await getFormState(k)) })));
   return (
     <div className="space-y-5">
-      <div><h1 className="text-2xl">Form builder</h1><p className="text-sm text-ink-mute">Edit the questions guests see. Changes never alter feedback that was already submitted.</p></div>
+      <div><h1 className="text-2xl">Form builder</h1><p className="text-sm text-ink-mute">Edit the questions guests see. Changes never alter personal information that was already submitted.</p></div>
       <div className="grid gap-4 md:max-w-xl">
         {states.map((s) => (
           <article key={s.k} className="card p-5">
-            <div className="flex items-center gap-3">{s.k === "accommodation" ? <BedDouble className="h-6 w-6 text-forest-600" /> : <UtensilsCrossed className="h-6 w-6 text-clay-500" />}<h2 className="text-lg">Feedback form</h2></div>
+            <div className="flex items-center gap-3">{s.k === "accommodation" ? <BedDouble className="h-6 w-6 text-forest-600" /> : <UtensilsCrossed className="h-6 w-6 text-clay-500" />}<h2 className="text-lg">Personal information form</h2></div>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div><dt className="text-xs text-ink-mute">Published version</dt><dd className="font-medium">{s.pub ? `v${s.pub.versionNumber} · ${s.published.length} questions` : "None"}</dd></div>
               <div><dt className="text-xs text-ink-mute">Published</dt><dd className="font-medium">{s.pub?.publishedAt ? fmtDate(s.pub.publishedAt, false) : "—"}</dd></div>
