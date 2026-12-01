@@ -13,7 +13,7 @@ export default async function Summaries() {
   const list = await recentSummaries();
   return (
     <div className="space-y-5">
-      <div><h1 className="text-2xl">AI summaries</h1><p className="text-sm text-ink-mute">Summaries are written from your real feedback. Names and contact details are never sent to the AI.</p></div>
+      <div><h1 className="text-2xl">AI summaries</h1><p className="text-sm text-ink-mute">Summaries are written from your real guest responses. Names and contact details are never sent to the AI.</p></div>
       {me.canWrite && (
         <section className="card p-5" aria-label="Create a summary">
           <h2 className="font-sans text-sm font-semibold">Create a summary</h2>
@@ -22,7 +22,7 @@ export default async function Summaries() {
             <div><label htmlFor="focus" className="label !mb-1 text-xs">Focus</label><select id="focus" name="focus" className="field">{Object.entries(FOCUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             <div><label htmlFor="from" className="label !mb-1 text-xs">From</label><input id="from" name="from" type="date" className="field" /></div>
             <div><label htmlFor="to" className="label !mb-1 text-xs">To</label><input id="to" name="to" type="date" className="field" /></div>
-            <div className="sm:col-span-2 lg:col-span-4"><SubmitButton className="btn-primary" pendingText="Analysing feedback…"><Sparkles className="h-4 w-4" /> Generate summary</SubmitButton><p className="hint">Uses up to the 80 most recent matching responses. Needs at least {MIN_FOR_RANGE_SUMMARY}.</p></div>
+            <div className="sm:col-span-2 lg:col-span-4"><SubmitButton className="btn-primary" pendingText="Analysing responses…"><Sparkles className="h-4 w-4" /> Generate summary</SubmitButton><p className="hint">Uses up to the 80 most recent matching responses. Needs at least {MIN_FOR_RANGE_SUMMARY}.</p></div>
           </ActionForm>
         </section>
       )}
