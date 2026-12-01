@@ -19,7 +19,7 @@ const config: Config = {
         sans: ["'Inter Variable'", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["'Fraunces Variable'", "ui-serif", "Georgia", "serif"],
       },
-      boxShadow: { soft: "0 1px 2px rgba(51,37,30,.07), 0 8px 24px -10px rgba(51,37,30,.28)" },
+      boxShadow: { soft: "0 1px 2px rgba(23,32,51,.06), 0 10px 30px -14px rgba(24,60,132,.28)" },
       keyframes: {
         sheet: { from: { opacity: "0", transform: "translateY(12px)" }, to: { opacity: "1", transform: "none" } },
       },
