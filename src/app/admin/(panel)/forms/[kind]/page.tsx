@@ -15,7 +15,7 @@ export default async function EditForm({ params }: { params: Promise<{ kind: str
   return (
     <div className="space-y-5">
       <Link href="/admin/forms" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink"><ArrowLeft className="h-4 w-4" /> All forms</Link>
-      <div><h1 className="text-2xl">Feedback form</h1><p className="text-sm text-ink-mute">{s.pub ? `Live: version ${s.pub.versionNumber}` : "Not published yet"} · {s.responses} response{s.responses === 1 ? "" : "s"} received</p></div>
+      <div><h1 className="text-2xl">Personal information form</h1><p className="text-sm text-ink-mute">{s.pub ? `Live: version ${s.pub.versionNumber}` : "Not published yet"} · {s.responses} response{s.responses === 1 ? "" : "s"} received</p></div>
       <FormEditor kind={kind} readOnly={!me.canWrite} responses={s.responses} versionId={s.draft?.id ?? s.pub?.id ?? "preview"} hasDraft={!!s.draft}
         published={s.published} initialIntro={s.draft?.intro ?? s.pub?.intro ?? ""} initialQuestions={s.draftQs ?? s.published} />
     </div>
