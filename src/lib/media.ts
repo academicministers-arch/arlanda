@@ -6,6 +6,8 @@ export const IMG = {
   sunset: { src: "/images/sunset-hero.jpg", alt: "Sun setting over the African savanna with palm trees and a dirt track", w: 640, h: 360 },
   sign: { src: "/images/arlanda-sign.jpg", alt: "Smiling Arlanda team member holding the Arlanda Tours and Travel sign in front of a waterfall", w: 480, h: 640 },
   gorillas: { src: "/images/mountain-gorillas.jpg", alt: "Mountain gorilla family resting in the forest", w: 736, h: 981 },
+  // Full-page background for the Personal Information and Contact pages.
+  giraffe: { src: "/images/giraffe-savanna.jpg", alt: "Giraffe walking through green savanna grassland", w: 539, h: 340 },
   // Used only as page-header pictures (not in the gallery).
   lions: { src: "/images/lions-game-drive.jpg", alt: "Lions resting in the grass as a safari vehicle looks on", w: 736, h: 736 },
   waterhole: { src: "/images/savanna-waterhole.jpg", alt: "Elephants and zebras at a savanna waterhole at golden hour", w: 736, h: 736 },
