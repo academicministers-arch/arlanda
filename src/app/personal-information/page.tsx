@@ -12,8 +12,8 @@ const INTRO = "Thank you for choosing Arlanda Tours and Travel for your safari e
 export default async function PersonalInformationPage() {
   const data = await loadPublishedForm("accommodation");
   return (
-    <SiteShell>
-      <PageHeader eyebrow="Personal information" title="Safari Guest Personal Information Form" intro={INTRO} image={IMG.lions} />
+    <SiteShell backdrop={IMG.giraffe}>
+      <PageHeader eyebrow="Personal information" title="Safari Guest Personal Information Form" intro={INTRO} onPhoto />
       <section className="mx-auto max-w-3xl px-4 pb-24 pt-10 sm:px-6">
         {data ? (
           <FeedbackForm kind="accommodation" versionId={data.ver.id} questions={data.questions} />
