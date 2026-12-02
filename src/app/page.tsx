@@ -1,20 +1,20 @@
 import Link from "next/link";
-import { ArrowRight, Binoculars, Bird, Check, Compass, ExternalLink, Eye, Fish, Footprints, Leaf, MapPin, Mountain, TreePine, Users, Waves } from "lucide-react";
+import { ArrowRight, Check, Compass, ExternalLink, MapPin, Users } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { PhotoGrid } from "@/components/site/PhotoGrid";
 import { IMG } from "@/lib/media";
 
 /** The activities listed on https://arlandatoursandtravel.com/safari-activities/ (names exactly as published, no prices). */
 const ACTIVITIES = [
-  { icon: TreePine, title: "Mountain Gorilla Trekking" },
-  { icon: Footprints, title: "Chimpanzee Trekking" },
-  { icon: Leaf, title: "Golden Monkey Tracking" },
-  { icon: Eye, title: "Chimpanzee Habituation Experience" },
-  { icon: Binoculars, title: "Wildlife Game Drives" },
-  { icon: Mountain, title: "Mountain Climbing" },
-  { icon: Bird, title: "Birding Safaris" },
-  { icon: Fish, title: "Sport Fishing" },
-  { icon: Waves, title: "White Water Rafting" },
+  "Mountain Gorilla Trekking",
+  "Chimpanzee Trekking",
+  "Golden Monkey Tracking",
+  "Chimpanzee Habituation Experience",
+  "Wildlife Game Drives",
+  "Mountain Climbing",
+  "Birding Safaris",
+  "Sport Fishing",
+  "White Water Rafting",
 ];
 const STEPS = [
   { title: "Fill in your details", text: "Answer the questions about you, your safari and your stay. Skip anything that does not apply." },
@@ -87,15 +87,24 @@ export default function Home() {
     </section>
 
     {/* ---------- Activities ---------- */}
-    <section id="activities" className="scroll-mt-16 bg-forest-50" aria-labelledby="activities-title"><div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-      <div className="max-w-2xl"><p className="eyebrow">Things to do</p><h2 id="activities-title" className="mt-3 scroll-mt-24 text-3xl sm:text-5xl">Safari activities</h2><p className="mt-4 text-lg leading-8 text-ink-soft">From mountain gorillas to white water rafting, these are the activities Arlanda Tours and Travel offers.</p></div>
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {ACTIVITIES.map(({ icon: Icon, title }) => (
-          <li key={title} className="card flex items-center gap-4 p-5 transition hover:-translate-y-0.5"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-forest-700 text-white"><Icon className="h-6 w-6" aria-hidden /></span><span className="font-bold text-forest-900">{title}</span></li>
-        ))}
-        <li className="sm:col-span-2 lg:col-span-3"><Link href="/personal-information" className="flex min-h-[4.5rem] items-center justify-between gap-3 rounded-2xl bg-clay-400 px-6 py-4 font-bold text-forest-900 shadow-soft transition hover:bg-clay-300">Tell us which activities interest you <ArrowRight className="h-5 w-5 shrink-0" aria-hidden /></Link></li>
-      </ul>
-      <p className="mt-6 text-sm text-ink-soft"><a href="https://arlandatoursandtravel.com/safari-activities/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-forest-700 underline-offset-4 hover:underline">See every activity in detail on arlandatoursandtravel.com <ExternalLink className="h-3.5 w-3.5" aria-hidden /><span className="sr-only">(opens in a new tab)</span></a></p>
+    <section id="activities" className="scroll-mt-16 bg-forest-50" aria-labelledby="activities-title"><div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="eyebrow">Things to do</p>
+          <h2 id="activities-title" className="mt-3 scroll-mt-24 text-3xl sm:text-5xl">Safari activities</h2>
+          <p className="mt-5 max-w-md text-lg leading-8 text-ink-soft">From mountain gorillas to white water rafting, these are the experiences Arlanda Tours and Travel arranges across Uganda, Rwanda and Kenya.</p>
+          <Link href="/personal-information" className="btn-primary mt-8 rounded-full px-7">Tell us what interests you <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          <p className="mt-6 text-sm text-ink-soft"><a href="https://arlandatoursandtravel.com/safari-activities/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-forest-700 underline-offset-4 hover:underline">Full details on arlandatoursandtravel.com <ExternalLink className="h-3.5 w-3.5" aria-hidden /><span className="sr-only">(opens in a new tab)</span></a></p>
+        </div>
+        <ol className="border-t border-forest-900/15">
+          {ACTIVITIES.map((title, n) => (
+            <li key={title} className="group flex items-baseline gap-6 border-b border-forest-900/15 py-5 transition-colors hover:bg-white/60 sm:gap-8 sm:px-4">
+              <span aria-hidden className="w-8 shrink-0 text-sm font-semibold tabular-nums tracking-wider text-clay-700">{String(n + 1).padStart(2, "0")}</span>
+              <span className="text-lg font-bold text-forest-900 sm:text-xl">{title}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div></section>
 
     {/* ---------- How it works ---------- */}
