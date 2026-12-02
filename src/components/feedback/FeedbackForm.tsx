@@ -95,7 +95,7 @@ export function FeedbackForm({ kind, versionId, questions, preview = false }: { 
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); if (last) submit(); else next(); }} aria-label="Safari guest personal information form">
       {preview && <p className="mb-4 rounded-xl bg-clay-50 px-4 py-3 text-sm text-clay-800 ring-1 ring-clay-200">Preview only: nothing is saved when you press Submit.</p>}
-      <div className="mb-6">
+      <div className="mb-6 rounded-2xl bg-white/90 p-4 shadow-soft ring-1 ring-sand-200 backdrop-blur">
         <div className="flex items-center justify-between gap-3 text-sm"><span className="font-semibold text-forest-800">Step {step + 1} of {total}</span><span className="truncate text-ink-mute">{section}</span></div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-sand-200" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={step + 1} aria-label="Form progress"><div className="h-full rounded-full bg-gradient-to-r from-forest-700 to-clay-400 transition-all" style={{ width: `${((step + 1) / total) * 100}%` }} /></div>
         <p className="mt-2 text-xs text-ink-mute">Questions marked <span className="font-semibold text-red-700">*</span> are required. Everything else is optional, so share only what is relevant to you.</p>
