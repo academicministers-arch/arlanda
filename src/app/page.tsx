@@ -1,70 +1,121 @@
 import Link from "next/link";
-import { Clock, ShieldCheck, UserCheck } from "lucide-react";
+import { ArrowRight, Binoculars, Bird, Check, Compass, Footprints, Landmark, MapPin, Mountain, Sailboat, TreePine, Users } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { PhotoGrid } from "@/components/site/PhotoGrid";
 import { IMG } from "@/lib/media";
 
+const EXPERIENCES = [
+  { icon: TreePine, title: "Gorilla trekking" },
+  { icon: Footprints, title: "Chimpanzee tracking" },
+  { icon: Binoculars, title: "Game drives" },
+  { icon: Sailboat, title: "Boat safaris" },
+  { icon: Bird, title: "Birding" },
+  { icon: Mountain, title: "Mountain climbing" },
+  { icon: Landmark, title: "Cultural experiences" },
+];
 const STEPS = [
   { title: "Fill in your details", text: "Answer the questions about you, your safari and your stay. Skip anything that does not apply." },
   { title: "Send it to our team", text: "Confirm and submit. Your personal information goes straight to the Arlanda admin team." },
   { title: "We look after you", text: "Your details help us personalise your safari and look after you from arrival to departure." },
 ];
-const HIGHLIGHTS = [
-  { icon: Clock, title: "About 10 minutes", text: "Take your time. You can go back and change answers." },
-  { icon: UserCheck, title: "Only name and email required", text: "Everything else is optional, so share what is relevant." },
-  { icon: ShieldCheck, title: "Read by our team only", text: "Your details are used to plan and look after your safari." },
+const INFO = [
+  { icon: MapPin, label: "Destinations", value: "Uganda · Rwanda · Kenya" },
+  { icon: Compass, label: "Experiences", value: "Gorillas, game drives, birding" },
+  { icon: Users, label: "Travel style", value: "Private and small-group" },
 ];
 
 export default function Home() {
   return <SiteShell>
-    <section aria-label="Welcome" className="relative isolate flex min-h-[32rem] items-center overflow-hidden bg-forest-900 sm:min-h-[40rem]">
+    {/* ---------- Hero: photo, left-aligned headline, overlapping info bar ---------- */}
+    <section aria-label="Welcome" className="relative isolate -mt-[4.5rem] flex min-h-[44rem] items-center overflow-hidden bg-forest-900 lg:min-h-[48rem]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={IMG.sunset.src} alt={IMG.sunset.alt} width={IMG.sunset.w} height={IMG.sunset.h} loading="eager" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_60%]" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-900/85 via-forest-900/55 to-forest-900/15" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-forest-900/60 to-transparent" />
-      <div className="mx-auto w-full max-w-7xl px-4 pb-24 pt-16 sm:px-6">
-        <div className="max-w-2xl text-white">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-900/90 via-forest-900/55 to-forest-900/10" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-forest-900/70 to-transparent" />
+      <div className="mx-auto w-full max-w-7xl px-4 pb-44 pt-40 sm:px-6">
+        <div className="max-w-3xl text-white">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide ring-1 ring-white/25 backdrop-blur"><span aria-hidden className="h-2 w-2 rounded-full bg-clay-400" />Excitement Guaranteed!</p>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] sm:text-6xl">Tell us about you and your safari in the heart of East Africa</h1>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-white/85">Thank you for travelling with us. Share a few details so we can plan a comfortable, safe and memorable safari for you.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/personal-information" className="btn-clay px-7 py-3 text-base">Share your personal information</Link>
-            <a href="#how" className="btn border border-white/40 bg-white/10 px-7 py-3 text-base text-white backdrop-blur hover:bg-white/20">How it works</a>
+          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] text-white sm:text-7xl">Discover East Africa With Our Guide</h1>
+          <p className="mt-6 max-w-xl text-base leading-8 text-white/85 sm:text-lg">Arlanda Tours and Travel plans tailor-made wilderness, cultural and wildlife safaris across Uganda, Rwanda and Kenya. Tell us about you, and we will take care of the rest.</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#experiences" className="btn rounded-full border border-white/70 px-7 py-3 text-base text-white hover:bg-white/15">Explore safaris <ArrowRight className="h-4 w-4" aria-hidden /></a>
+            <Link href="/personal-information" className="btn-clay rounded-full px-7 py-3 text-base">Share your personal information</Link>
           </div>
         </div>
       </div>
+      <a href="#about" className="absolute right-6 top-1/2 hidden -translate-y-1/2 items-center gap-3 text-[11px] font-semibold uppercase tracking-[.3em] text-white/80 [writing-mode:vertical-rl] hover:text-white xl:flex">Scroll down<span aria-hidden className="h-12 w-px bg-white/50" /></a>
+      <a href="#moments" aria-label="See our photos" className="group absolute bottom-28 right-6 hidden w-80 min-[1280px]:right-[calc((100vw-80rem)/2+1.5rem)] overflow-hidden rounded-2xl bg-white shadow-2xl ring-4 ring-white/80 lg:block">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={IMG.gorillas.src} alt="" aria-hidden loading="eager" className="h-40 w-full object-cover object-[50%_30%] transition duration-500 group-hover:scale-105" />
+        <span className="flex items-center justify-between bg-clay-400 px-5 py-3 text-sm font-bold text-forest-900">See our photos <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden /></span>
+      </a>
     </section>
 
-    <section aria-label="Before you start" className="relative z-10 mx-auto -mt-14 max-w-6xl px-4 sm:px-6">
-      <ul className="card grid divide-y divide-sand-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
-          <li key={title} className="flex items-start gap-4 p-6">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-forest-50 text-forest-700"><Icon className="h-6 w-6" aria-hidden /></span>
-            <div><h2 className="text-base">{title}</h2><p className="mt-1 text-sm leading-6 text-ink-soft">{text}</p></div>
-          </li>
+    <section aria-label="Safaris at a glance" className="relative z-10 mx-auto -mt-16 max-w-7xl px-4 sm:px-6">
+      <div className="card grid items-center gap-y-2 p-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:pr-4">
+        {INFO.map(({ icon: Icon, label, value }) => (
+          <div key={label} className="flex items-center gap-4 rounded-xl px-5 py-4 lg:border-r lg:border-sand-200">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-forest-50 text-forest-700"><Icon className="h-5 w-5" aria-hidden /></span>
+            <div><p className="text-xs font-semibold uppercase tracking-wider text-ink-mute">{label}</p><p className="mt-0.5 text-[15px] font-bold text-forest-900">{value}</p></div>
+          </div>
         ))}
+        <Link href="/personal-information" className="btn-primary m-2 rounded-full px-8 py-3.5">Share your details <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+      </div>
+    </section>
+
+    {/* ---------- About ---------- */}
+    <section id="about" className="scroll-mt-16 mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:gap-16" aria-labelledby="about-title">
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={IMG.waterhole.src} alt={IMG.waterhole.alt} width={IMG.waterhole.w} height={IMG.waterhole.h} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover object-[50%_55%] shadow-soft" />
+        <div className="absolute -bottom-6 right-4 rounded-2xl bg-clay-400 px-6 py-4 text-forest-900 shadow-soft sm:right-8"><p className="text-3xl font-extrabold leading-none">10+</p><p className="mt-1 text-sm font-semibold">years of experience</p></div>
+      </div>
+      <div>
+        <p className="eyebrow">About Arlanda</p>
+        <h2 id="about-title" className="mt-3 scroll-mt-24 text-3xl sm:text-5xl">Tailor-made safaris, planned around you</h2>
+        <p className="mt-5 text-lg leading-8 text-ink-soft">Arlanda Tours and Travel Ltd is a Kampala-based safari company with over ten years of experience in independent, tailor-made wilderness, cultural and wildlife safaris, with private trips and small-group safaris across Uganda, Rwanda and Kenya.</p>
+        <ul className="mt-6 space-y-3">
+          {["Private and small-group safaris", "Wilderness, cultural and wildlife experiences", "Your details help us plan a comfortable, safe and memorable trip"].map((t) => (
+            <li key={t} className="flex items-start gap-3 text-ink"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-clay-400 text-forest-900"><Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden /></span>{t}</li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap gap-3"><Link href="/personal-information" className="btn-primary rounded-full px-7">Share your personal information</Link><Link href="/contact" className="btn-outline rounded-full px-7">Contact us</Link></div>
+      </div>
+    </section>
+
+    {/* ---------- Experiences ---------- */}
+    <section id="experiences" className="scroll-mt-16 bg-forest-50" aria-labelledby="exp-title"><div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <div className="max-w-2xl"><p className="eyebrow">What we offer</p><h2 id="exp-title" className="mt-3 scroll-mt-24 text-3xl sm:text-5xl">Experiences across East Africa</h2></div>
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {EXPERIENCES.map(({ icon: Icon, title }) => (
+          <li key={title} className="card flex items-center gap-4 p-5 transition hover:-translate-y-0.5"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-forest-700 text-white"><Icon className="h-6 w-6" aria-hidden /></span><span className="font-bold text-forest-900">{title}</span></li>
+        ))}
+        <li><Link href="/personal-information" className="flex h-full min-h-[5.5rem] items-center justify-between gap-3 rounded-2xl bg-clay-400 p-5 font-bold text-forest-900 shadow-soft transition hover:bg-clay-300">Tell us what you love <ArrowRight className="h-5 w-5" aria-hidden /></Link></li>
       </ul>
-    </section>
-
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6" aria-labelledby="how">
-      <div className="max-w-2xl"><p className="eyebrow">How it works</p><h2 id="how" className="mt-2 scroll-mt-24 text-3xl sm:text-4xl">Three simple steps</h2><p className="mt-3 text-ink-soft">It only takes a few minutes, and you stay in control of what you share.</p></div>
-      <ol className="mt-10 grid gap-5 md:grid-cols-3">{STEPS.map(({ title, text }, n) => (
-        <li key={title} className="card p-7 transition hover:-translate-y-0.5">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-clay-400 text-lg font-extrabold text-forest-900">{n + 1}</span>
-          <h3 className="mt-5 text-lg">{title}</h3><p className="mt-2 text-sm leading-6 text-ink-soft">{text}</p>
-        </li>))}
-      </ol>
-      <div className="mt-8"><Link href="/personal-information" className="btn-primary">Open the personal information form</Link></div>
-    </section>
-
-    <section className="bg-sand-100" aria-labelledby="moments"><div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
-      <p className="eyebrow">My photos</p><h2 id="moments" className="mt-2 scroll-mt-24 text-3xl sm:text-4xl">Moments from East Africa</h2>
-      <div className="mt-8"><PhotoGrid /></div>
     </div></section>
 
-    <section className="px-4 py-16 sm:px-6"><div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl bg-gradient-to-br from-forest-800 to-forest-600 px-6 py-12 text-white shadow-soft sm:px-12 md:flex-row md:items-center md:justify-between">
-      <div><h2 className="text-3xl text-white">Help us personalise your safari.</h2><p className="mt-3 max-w-2xl text-white/80">Every submission is read by our team. Thank you for choosing Arlanda Tours and Travel.</p></div>
-      <Link href="/personal-information" className="btn-clay shrink-0 px-7 py-3 text-base">Share your personal information</Link>
+    {/* ---------- How it works ---------- */}
+    <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6" aria-labelledby="how">
+      <div className="max-w-2xl"><p className="eyebrow">How it works</p><h2 id="how" className="mt-3 scroll-mt-24 text-3xl sm:text-5xl">Three simple steps</h2><p className="mt-4 text-lg text-ink-soft">It only takes a few minutes, and you stay in control of what you share.</p></div>
+      <ol className="mt-10 grid gap-5 md:grid-cols-3">{STEPS.map(({ title, text }, n) => (
+        <li key={title} className="card p-7 transition hover:-translate-y-0.5">
+          <span className="grid h-12 w-12 place-items-center rounded-full bg-clay-400 text-xl font-extrabold text-forest-900">{n + 1}</span>
+          <h3 className="mt-5 text-xl">{title}</h3><p className="mt-2 leading-7 text-ink-soft">{text}</p>
+        </li>))}
+      </ol>
+      <p className="mt-6 text-sm text-ink-mute">Takes about 10 minutes. Only your name and email are required.</p>
+    </section>
+
+    {/* ---------- Photos ---------- */}
+    <section className="bg-sand-100" aria-labelledby="moments"><div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
+      <p className="eyebrow">My photos</p><h2 id="moments" className="mt-3 scroll-mt-24 text-3xl sm:text-5xl">Moments from East Africa</h2>
+      <div className="mt-10"><PhotoGrid /></div>
+    </div></section>
+
+    {/* ---------- Call to action ---------- */}
+    <section className="px-4 py-20 sm:px-6"><div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl bg-gradient-to-br from-forest-800 to-forest-600 px-6 py-14 text-white shadow-soft sm:px-14 md:flex-row md:items-center md:justify-between">
+      <div><h2 className="text-3xl text-white sm:text-4xl">Help us personalise your safari.</h2><p className="mt-3 max-w-2xl text-lg text-white/80">Every submission is read by our team. Thank you for choosing Arlanda Tours and Travel.</p></div>
+      <Link href="/personal-information" className="btn-clay shrink-0 rounded-full px-8 py-3.5 text-base">Share your personal information <ArrowRight className="h-4 w-4" aria-hidden /></Link>
     </div></section>
   </SiteShell>;
 }
